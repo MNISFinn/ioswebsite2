@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ZongYun</title>
+<style>
+/* ZongYun — minimal, Apple-flavored legal site
+   Uses system font stack so it looks native on iOS/macOS and clean everywhere else. */
+
+:root {
+  --bg: #fbfaf7;
+  --bg-2: #f1efe9;
+  --ink: #111113;
+  --ink-soft: #4a4a50;
+  --ink-mute: #86868b;
+  --line: rgba(17, 17, 19, 0.08);
+  --line-2: rgba(17, 17, 19, 0.14);
+  --accent: #1d1d1f;
+  --card: #ffffff;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-serif: ui-serif, "New York", "Iowan Old Style", "Georgia", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+
+/* ---------- Home (hero) ---------- */
+
+.hero {
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 500px at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(600px 400px at 85% 110%, #ece7dc 0%, rgba(236,231,220,0) 60%),
+    var(--bg);
+}
+
+.mark {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #1b1b1f 0%, #000 100%);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 24px 50px -20px rgba(0,0,0,0.35),
+    0 6px 16px -6px rgba(0,0,0,0.25);
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.mark-inner {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 46px;
+  color: #f6f2e8;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform: translateY(-1px);
+}
+
+.title {
+  font-size: clamp(56px, 11vw, 96px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin: 0;
+  background: linear-gradient(180deg, #0a0a0c 0%, #2a2a30 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tag {
+  margin: 18px 0 56px;
+  font-size: 15px;
+  color: var(--ink-mute);
+  letter-spacing: 0.02em;
+}
+
+.entries {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-items: center;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  text-align: left;
+  transition: transform 220ms cubic-bezier(.2,.7,.2,1),
+              border-color 220ms ease,
+              box-shadow 220ms ease;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
+}
+
+.entry:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-2);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 18px 40px -20px rgba(0,0,0,0.18);
+}
+
+.entry:hover .entry-arrow {
+  transform: translateX(4px);
+}
+
+.entry-label {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.entry-desc {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 14px;
+  color: var(--ink-mute);
+  margin-top: 4px;
+}
+
+.entry-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 20px;
+  color: var(--ink-soft);
+  transition: transform 220ms cubic-bezier(.2,.7,.2,1);
+}
+
+.foot {
+  margin-top: 64px;
+  font-size: 13px;
+  color: var(--ink-mute);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dot { opacity: 0.6; }
+
+/* ---------- Document pages (privacy / terms) ---------- */
+
+.doc {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 40px 28px 96px;
+}
+
+.doc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 10px 6px 6px;
+  border-radius: 8px;
+  transition: background 160ms ease, color 160ms ease;
+}
+.back:hover { background: rgba(0,0,0,0.04); color: var(--ink); }
+.back::before {
+  content: "‹";
+  font-size: 20px;
+  line-height: 1;
+  margin-right: 2px;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.doc h1 {
+  font-size: clamp(36px, 5.5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0 0 10px;
+}
+
+.doc .meta {
+  color: var(--ink-mute);
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.doc .lede {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 36px;
+}
+
+.doc h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 44px 0 12px;
+  scroll-margin-top: 24px;
+}
+
+.doc h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 22px 0 8px;
+  color: var(--ink);
+}
+
+.doc p, .doc li {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2a2a30;
+}
+
+.doc p { margin: 0 0 14px; }
+
+.doc ul {
+  padding-left: 22px;
+  margin: 0 0 14px;
+}
+.doc ul li { margin-bottom: 6px; }
+
+.doc a { color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.doc a:hover { text-decoration-thickness: 2px; }
+
+.toc {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 40px;
+}
+.toc-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+}
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 24px;
+  font-size: 14px;
+}
+.toc ol li { margin-bottom: 4px; break-inside: avoid; }
+.toc a { text-decoration: none; color: var(--ink-soft); }
+.toc a:hover { color: var(--ink); }
+
+.callout {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 24px 0 28px;
+}
+
+.contact {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-mute);
+}
+.contact strong { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 520px) {
+  .hero { padding-top: 72px; }
+  .toc ol { columns: 1; }
+  .entry { padding: 18px 18px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0c0e;
+    --bg-2: #16161a;
+    --ink: #f2f2f4;
+    --ink-soft: #c7c7cc;
+    --ink-mute: #8a8a91;
+    --line: rgba(255,255,255,0.08);
+    --line-2: rgba(255,255,255,0.16);
+    --card: #17171a;
+  }
+  .hero::before {
+    background:
+      radial-gradient(900px 500px at 50% -10%, #1a1a1e 0%, rgba(26,26,30,0) 60%),
+      radial-gradient(600px 400px at 85% 110%, #15161a 0%, rgba(21,22,26,0) 60%),
+      var(--bg);
+  }
+  .title {
+    background: linear-gradient(180deg, #ffffff 0%, #a9a9b0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .mark {
+    background: linear-gradient(180deg, #2a2a2e 0%, #0a0a0c 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 24px 50px -20px rgba(0,0,0,0.6);
+  }
+  .doc p, .doc li { color: #d4d4d8; }
+  .back:hover { background: rgba(255,255,255,0.06); }
+  .callout { background: #17171a; }
+}
+
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="mark" aria-hidden="true">
+    <div class="mark-inner">Z</div>
+  </div>
+
+  <h1 class="title">ZongYun</h1>
+  <p class="tag">iOS · Privacy-first by design</p>
+
+  <nav class="entries" aria-label="Legal">
+    <a class="entry" href="privacy.html">
+      <span class="entry-label">Privacy Policy</span>
+      <span class="entry-desc">How we collect, use, and protect your data.</span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="entry" href="terms.html">
+      <span class="entry-label">Terms of Use</span>
+      <span class="entry-desc">The rules for using the ZongYun app.</span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <footer class="foot">
+    <span>© 2026 ZongYun</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span>Last updated April 21, 2026</span>
+  </footer>
+</main>
+</body>
+</html>
